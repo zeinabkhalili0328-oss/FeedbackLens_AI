@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="FeedbackLens AI - Intelligent customer feedback analytics dashboard">
+
+    <title>Dashboard | FeedbackLens AI</title>
+
+    <link rel="stylesheet" href="../assets/css/dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">F</div>
+
+            <div class="brand-text">
+                <h2>FeedbackLens</h2>
+                <span>AI ANALYTICS</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">WORKSPACE</span>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item active">
+                    <span class="nav-icon">▦</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="feedback.html" class="nav-item ">
+                    <span class="nav-icon">▤</span>
+                    <span>Feedback</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">✧</span>
+                    <span>AI Analysis</span>
+                </a>
+
+                <a href="recommendations.html" class="nav-item">
+                    <span class="nav-icon">◇</span>
+                    <span>Recommendations</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">MANAGEMENT</span>
+
+            <nav class="sidebar-nav">
+
+                <a href="history.html" class="nav-item">
+                    <span class="nav-icon">◷</span>
+                    <span>Analysis History</span>
+                </a>
+
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                <span>AI Engine</span>
+                <strong>Connected</strong>
+            </div>
+
+            <div class="sidebar-version">
+                FeedbackLens AI · v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        ☰
+                    </button>
+
+                    <div class="breadcrumb">
+                        Workspace <span>/</span> Overview
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="business-info">
+                        <span class="business-avatar">B</span>
+
+                        <div>
+                            <strong id="businessName">Loading...</strong>
+                            <span>Business Account</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- Dashboard Content -->
+            <section class="dashboard-content">
+
+                <!-- Page Heading -->
+                <div class="page-heading">
+
+                    <div>
+                        <span class="eyebrow">BUSINESS INTELLIGENCE</span>
+
+                        <h1>Dashboard Overview</h1>
+
+                        <p>
+                            Understand your customers.
+                            Discover insights. Make smarter decisions.
+                        </p>
+                    </div>
+                    <button class="refresh-button" id="refreshButton">
+                        ↻ Refresh Data
+                    </button>
+
+                </div>
+
+
+                <!-- Loading / Error State -->
+                <div id="dashboardMessage" class="dashboard-message">
+                    Loading dashboard data...
+                </div>
+
+
+                <!-- Dashboard Statistics -->
+                <section class="stats-grid" id="statsSection" hidden>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Feedback</span>
+                            <span class="stat-icon purple">◉</span>
+                        </div>
+
+                        <h2 id="totalFeedback">0</h2>
+                        <p>Customer responses</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Processed Feedback</span>
+                            <span class="stat-icon blue">✓</span>
+                        </div>
+
+                        <h2 id="processedFeedback">0</h2>
+                        <p>Successfully analyzed</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Extracted Topics</span>
+                            <span class="stat-icon orange">◈</span>
+                        </div>
+
+                        <h2 id="totalTopics">0</h2>
+                        <p>Customer discussion topics</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>AI Recommendations</span>
+                            <span class="stat-icon green">✧</span>
+                        </div>
+
+                        <h2 id="totalRecommendations">0</h2>
+                        <p>Actionable business insights</p>
+                    </article>
+
+                </section>
+
+
+                <!-- Analytics Section -->
+                <section class="analytics-grid" id="analyticsSection" hidden>
+
+                    <article class="panel sentiment-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Sentiment Analysis</h3>
+                                <p>Customer sentiment distribution</p>
+                            </div>
+
+                            <span class="panel-badge">AI INSIGHTS</span>
+                        </div>
+
+                        <div class="sentiment-content">
+
+                            <div class="sentiment-chart" id="sentimentChart">
+                                <div class="chart-placeholder">
+                                    Chart will appear here
+                                </div>
+                            </div>
+
+                            <div class="sentiment-legend">
+
+                                <div class="legend-item">
+                                    <span class="legend-dot positive"></span>
+                                    <span>Positive</span>
+                                    <strong id="positiveCount">0</strong>
+                                </div>
+
+                                <div class="legend-item">
+                                    <span class="legend-dot negative"></span>
+                                    <span>Negative</span>
+                                    <strong id="negativeCount">0</strong>
+                                </div>
+
+                                <div class="legend-item">
+                                    <span class="legend-dot neutral"></span>
+                                    <span>Neutral</span>
+                                    <strong id="neutralCount">0</strong>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-dot mixed"></span>
+                                    <span>Mixed</span>
+                                    <strong id="mixedCount">0</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="panel analysis-status-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Analysis Status</h3>
+                                <p>Latest completed analysis</p>
+                            </div>
+                        </div>
+
+                        <div class="analysis-status-content">
+
+                            <div class="status-indicator">
+                                <span class="status-dot"></span>
+                                <strong>Analysis Completed</strong>
+                            </div>
+
+                            <div class="status-detail">
+                                <span>Analysis Run</span>
+                                <strong id="latestRunId">—</strong>
+                            </div>
+
+                            <div class="status-detail">
+                                <span>Total Feedback</span>
+                                <strong id="runTotalFeedback">—</strong>
+                            </div>
+
+                            <div class="status-detail">
+                                <span>Processed</span>
+                                <strong id="runProcessedFeedback">—</strong>
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Topics Section -->
+                <section class="content-grid" id="topicsSection" hidden>
+
+                    <article class="panel topics-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>Customer Topics</h3>
+                                <p>Topics identified by AI</p>
+                            </div>
+                        </div>
+
+                        <div id="topicsList" class="topics-list">
+                        </div>
+
+                    </article>
+
+
+                    <article class="panel recommendations-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h3>AI Recommendations</h3>
+                                <p>Suggested business improvements</p>
+                            </div>
+                        </div>
+
+                        <div id="recommendationsList" class="recommendations-list">
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- Footer -->
+                <footer class="dashboard-footer">
+                    <span>© 2026 FeedbackLens AI</span>
+                    <span>Powered by Artificial Intelligence</span>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="../assets/js/dashboard.js"></script>
+
+</body>
+</html>
