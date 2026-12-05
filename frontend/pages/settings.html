@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | FeedbackLens AI</title>
+
+    <link rel="stylesheet" href="../assets/css/analytics.css">
+    <link rel="stylesheet" href="../assets/css/settings.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+     <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">F</div>
+
+            <div class="brand-text">
+                <h2>FeedbackLens</h2>
+                <span>AI ANALYTICS</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">WORKSPACE</span>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="feedback.html" class="nav-item ">
+                    <span class="nav-icon">▤</span>
+                    <span>Feedback</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">✧</span>
+                    <span>AI Analysis</span>
+                </a>
+
+                <a href="recommendations.html" class="nav-item ">
+                    <span class="nav-icon">◇</span>
+                    <span>Recommendations</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">MANAGEMENT</span>
+
+            <nav class="sidebar-nav">
+
+                <a href="history.html" class="nav-item ">
+                    <span class="nav-icon">◷</span>
+                    <span>Analysis History</span>
+                </a>
+
+                <a href="settings.html" class="nav-item active">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                <span>AI Engine</span>
+                <strong>Connected</strong>
+            </div>
+
+            <div class="sidebar-version">
+                FeedbackLens AI · v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+          <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle" id="menuToggle">
+                        ☰
+                    </button>
+
+                    <div class="breadcrumb">
+                        Workspace <span>/</span> AI Analytics
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="business-info">
+
+                        <span class="business-avatar">B</span>
+
+                        <div>
+                            <strong id="businessAccountName">Loading...</strong>
+                            <span>Business Account</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+        <!-- Settings Content -->
+        <section class="page-content settings-page">
+
+            <div class="settings-heading">
+                <div>
+                    <span class="section-eyebrow">WORKSPACE CONFIGURATION</span>
+                    <h1>Settings</h1>
+                    <p>
+                        Manage your business information, feedback sources
+                        and application preferences.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Settings Navigation -->
+            <div class="settings-layout">
+
+                <aside class="settings-navigation">
+
+                    <button
+                        class="settings-nav-item active"
+                        type="button"
+                        data-section="business"
+                    >
+                        <span>▣</span>
+                        Business Information
+                    </button>
+                    <button
+                        class="settings-nav-item"
+                        type="button"
+                        data-section="sources"
+                    >
+                        <span>☷</span>
+                        Feedback Sources
+                    </button>
+
+                    <button
+                        class="settings-nav-item"
+                        type="button"
+                        data-section="preferences"
+                    >
+                        <span>⚙</span>
+                        Preferences
+                    </button>
+
+                </aside>
+
+                <div class="settings-content">
+
+                    <!-- Business Information -->
+                    <section
+                        class="settings-section active"
+                        id="businessSection"
+                    >
+
+                        <div class="settings-section-heading">
+                            <div>
+                                <h2>Business Information</h2>
+                                <p>
+                                    Manage your business profile and
+                                    workspace details.
+                                </p>
+                            </div>
+                        </div>
+
+                        <form id="businessForm">
+
+                            <div class="settings-form-group">
+                                <label for="businessName">
+                                    Business Name
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="businessName"
+                                    name="business_name"
+                                    placeholder="Enter business name"
+                                    required
+                                >
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="businessDescription">
+                                    Business Description
+                                </label>
+
+                                <textarea
+                                    id="businessDescription"
+                                    name="description"
+                                    rows="4"
+                                    placeholder="Describe your business..."
+                                ></textarea>
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="businessEmail">
+                                    Contact Email
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="businessEmail"
+                                    name="email"
+                                    placeholder="business@example.com"
+                                >
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="businessWebsite">
+                                    Website
+                                </label>
+
+                                <input
+                                    type="url"
+                                    id="businessWebsite"
+                                    name="website"
+                                    placeholder="https://example.com"
+                                >
+                            </div>
+
+                            <div class="settings-actions">
+                                <button
+                                    type="submit"
+                                    class="settings-save-button"
+                                    id="saveBusinessButton"
+                                >
+                                    Save Changes
+                                </button>
+                            </div>
+
+                        </form>
+                        <div
+                            class="settings-feedback"
+                            id="businessMessage"
+                            hidden
+                        ></div>
+
+                    </section>
+
+
+                    <!-- Feedback Sources -->
+                    <section
+                        class="settings-section"
+                        id="sourcesSection"
+                        hidden
+                    >
+
+                        <div class="settings-section-heading">
+                            <div>
+                                <h2>Feedback Sources</h2>
+                                <p>
+                                    Review the sources used to collect
+                                    customer feedback.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="source-list" id="sourceList">
+
+                            <div class="settings-loading">
+                                Loading feedback sources...
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="settings-feedback"
+                            id="sourcesMessage"
+                            hidden
+                        ></div>
+
+                    </section>
+
+
+                    <!-- Preferences -->
+                    <section
+                        class="settings-section"
+                        id="preferencesSection"
+                        hidden
+                    >
+
+                        <div class="settings-section-heading">
+                            <div>
+                                <h2>Application Preferences</h2>
+                                <p>
+                                    Customize your application experience.
+                                </p>
+                            </div>
+                        </div>
+
+                        <form id="preferencesForm">
+
+                            <div class="preference-item">
+                                <div>
+                                    <strong>Email Notifications</strong>
+                                    <p>
+                                        Receive updates about your analysis
+                                        activities.
+                                    </p>
+                                </div>
+
+                                <label class="toggle-switch">
+                                    <input
+                                        type="checkbox"
+                                        id="emailNotifications"
+                                    >
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="preference-item">
+                                <div>
+                                    <strong>Analysis Completion Alerts</strong>
+                                    <p>
+                                        Get notified when an analysis run
+                                        is completed.
+                                    </p>
+                                </div>
+
+                                <label class="toggle-switch">
+                                    <input
+                                        type="checkbox"
+                                        id="analysisAlerts"
+                                    >
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+
+                            <div class="settings-form-group">
+                                <label for="languagePreference">
+                                    Language
+                                </label>
+                                <select id="languagePreference">
+                                    <option value="en">English</option>
+                                    <option value="fa">Persian</option>
+                                </select>
+                            </div>
+
+                            <div class="settings-actions">
+                                <button
+                                    type="submit"
+                                    class="settings-save-button"
+                                >
+                                    Save Preferences
+                                </button>
+                            </div>
+
+                        </form>
+
+                        <div
+                            class="settings-feedback"
+                            id="preferencesMessage"
+                            hidden
+                        ></div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+<script src="../assets/js/business_info.js"></script>
+<script src="../assets/js/settings.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis History | FeedbackLens AI</title>
+
+    <!-- Shared dashboard styles -->
+    <link rel="stylesheet" href="../assets/css/analytics.css">
+
+    <!-- History page styles -->
+    <link rel="stylesheet" href="../assets/css/history.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">F</div>
+
+            <div class="brand-text">
+                <h2>FeedbackLens</h2>
+                <span>AI ANALYTICS</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">WORKSPACE</span>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="feedback.html" class="nav-item ">
+                    <span class="nav-icon">▤</span>
+                    <span>Feedback</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">✧</span>
+                    <span>AI Analysis</span>
+                </a>
+
+                <a href="recommendations.html" class="nav-item ">
+                    <span class="nav-icon">◇</span>
+                    <span>Recommendations</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">MANAGEMENT</span>
+
+            <nav class="sidebar-nav">
+
+                <a href="history.html" class="nav-item active">
+                    <span class="nav-icon">◷</span>
+                    <span>Analysis History</span>
+                </a>
+
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                <span>AI Engine</span>
+                <strong>Connected</strong>
+            </div>
+
+            <div class="sidebar-version">
+                FeedbackLens AI · v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+          <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button class="menu-toggle" id="menuToggle">
+                        ☰
+                    </button>
+
+                    <div class="breadcrumb">
+                        Workspace <span>/</span> AI Analytics
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="business-info">
+
+                        <span class="business-avatar">B</span>
+
+                        <div>
+                            <strong id="businessName">Loading...</strong>
+                            <span>Business Account</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+        <!-- Page Content -->
+        <section class="page-content history-page">
+
+            <div class="history-heading">
+
+                <div>
+                    <span class="section-eyebrow">TRACK YOUR ACTIVITY</span>
+
+                    <h1>Analysis History</h1>
+
+                    <p>
+                        Review previous analysis runs, monitor their status
+                        and keep track of your business insights.
+                    </p>
+                </div>
+
+                <button class="refresh-button" id="refreshButton" type="button">
+                    <span>↻</span>
+                    Refresh History
+                </button>
+
+            </div>
+
+            <!-- Statistics -->
+            <div class="history-stats">
+                <article class="history-stat-card">
+                    <div class="stat-card-top">
+                        <span>Total Runs</span>
+                        <span class="stat-icon total-icon">◷</span>
+                    </div>
+
+                    <h2 id="totalRuns">—</h2>
+                    <p>All analysis runs</p>
+                </article>
+
+                <article class="history-stat-card">
+                    <div class="stat-card-top">
+                        <span>Completed</span>
+                        <span class="stat-icon completed-icon">✓</span>
+                    </div>
+
+                    <h2 id="completedRuns">—</h2>
+                    <p>Successfully completed</p>
+                </article>
+
+                <article class="history-stat-card">
+                    <div class="stat-card-top">
+                        <span>Failed</span>
+                        <span class="stat-icon failed-icon">!</span>
+                    </div>
+
+                    <h2 id="failedRuns">—</h2>
+                    <p>Unsuccessful attempts</p>
+                </article>
+
+            </div>
+
+            <!-- History Table -->
+            <section class="history-panel">
+
+                <div class="history-panel-header">
+
+                    <div>
+                        <h2>Analysis Records</h2>
+                        <p>All recorded analysis activities</p>
+                    </div>
+
+                    <span class="records-count" id="recordsCount">
+                        0 records
+                    </span>
+
+                </div>
+
+                <!-- Filters -->
+                <div class="history-filters">
+
+                    <div class="history-search">
+                        <span>⌕</span>
+                        <input
+                            type="search"
+                            id="historySearch"
+                            placeholder="Search by run ID or status..."
+                        >
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="completed">Completed</option>
+                        <option value="failed">Failed</option>
+                        <option value="pending">Pending</option>
+                    </select>
+
+                </div>
+
+                <!-- Messages -->
+                <div class="history-message" id="historyMessage">
+                    Loading analysis history...
+                </div>
+
+                <!-- Table -->
+                <div class="history-table-wrapper" id="historyTableWrapper" hidden>
+
+                    <table class="history-table">
+
+                        <thead>
+                            <tr>
+                                <th>RUN ID</th>
+                                <th>STATUS</th>
+                                <th>TOTAL FEEDBACK</th>
+                                <th>PROCESSED</th>
+                                <th>DATE</th>
+                                <th>DETAILS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="historyTableBody">
+                            <!-- Records will be loaded from API -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="history-empty" id="historyEmpty" hidden>
+                    <div class="empty-icon">◷</div>
+                    <h3>No analysis records found</h3>
+                    <p>There are no records matching your search.</p>
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+<script src="../assets/js/business_info.js"></script>
+<script src="../assets/js/history.js"></script>
+
+
+</body>
+</html>

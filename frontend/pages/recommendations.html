@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recommendations | FeedbackLens AI</title>
+
+    <link rel="stylesheet" href="../assets/css/analytics.css">
+    <link rel="stylesheet" href="../assets/css/recommendations.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+     <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">F</div>
+
+            <div class="brand-text">
+                <h2>FeedbackLens</h2>
+                <span>AI ANALYTICS</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">WORKSPACE</span>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="feedback.html" class="nav-item ">
+                    <span class="nav-icon">▤</span>
+                    <span>Feedback</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item ">
+                    <span class="nav-icon">✧</span>
+                    <span>AI Analysis</span>
+                </a>
+
+                <a href="recommendations.html" class="nav-item active">
+                    <span class="nav-icon">◇</span>
+                    <span>Recommendations</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">MANAGEMENT</span>
+
+            <nav class="sidebar-nav">
+
+                <a href="history.html" class="nav-item">
+                    <span class="nav-icon">◷</span>
+                    <span>Analysis History</span>
+                </a>
+
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                <span>AI Engine</span>
+                <strong>Connected</strong>
+            </div>
+
+            <div class="sidebar-version">
+                FeedbackLens AI · v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        ☰
+                    </button>
+
+                    <div class="breadcrumb">
+                        Workspace <span>/</span> Overview
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="business-info">
+                        <span class="business-avatar">B</span>
+
+                        <div>
+                            <strong id="businessName">Loading...</strong>
+                            <span>Business Account</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+
+        <section class="page-content recommendations-page">
+
+            <!-- Page Heading -->
+            <div class="recommendations-heading">
+
+                <div>
+                    <span class="section-eyebrow">
+                        ACTIONABLE BUSINESS INSIGHTS
+                    </span>
+
+                    <h1>Recommendations</h1>
+
+                    <p>
+                        Turn customer feedback into practical actions
+                        that improve your business.
+                    </p>
+                </div>
+
+                <div class="heading-icon">✦</div>
+
+            </div>
+
+
+            <!-- Analysis Selection -->
+            <section class="analysis-selector-card">
+
+                <div class="selector-information">
+                    <div class="selector-icon">⌕</div>
+
+                    <div>
+                        <h2>Select Analysis</h2>
+                        <p>
+                            Choose a completed analysis to view its recommendations.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="selector-controls">
+
+                    <select id="analysisSelect">
+                        <option value="">Loading analyses...</option>
+                    </select>
+
+                    <button
+                        type="button"
+                        id="generateButton"
+                        class="generate-button"
+                        disabled
+                    >
+                        <span>✦</span>
+                        Generate Recommendations
+                    </button>
+
+                </div>
+
+            </section>
+            <!-- Statistics -->
+            <section class="recommendation-statistics">
+
+                <article class="recommendation-stat-card">
+                    <div class="stat-card-top">
+                        <span>Total Recommendations</span>
+                        <span class="stat-icon total-icon">✦</span>
+                    </div>
+
+                    <strong id="totalRecommendations">0</strong>
+                    <small>For selected analysis</small>
+                </article>
+
+
+                <article class="recommendation-stat-card">
+                    <div class="stat-card-top">
+                        <span>High Priority</span>
+                        <span class="stat-icon high-icon">!</span>
+                    </div>
+
+                    <strong id="highRecommendations">0</strong>
+                    <small>Needs immediate attention</small>
+                </article>
+
+
+                <article class="recommendation-stat-card">
+                    <div class="stat-card-top">
+                        <span>Medium Priority</span>
+                        <span class="stat-icon medium-icon">◈</span>
+                    </div>
+
+                    <strong id="mediumRecommendations">0</strong>
+                    <small>Important improvements</small>
+                </article>
+
+
+                <article class="recommendation-stat-card">
+                    <div class="stat-card-top">
+                        <span>Low Priority</span>
+                        <span class="stat-icon low-icon">○</span>
+                    </div>
+
+                    <strong id="lowRecommendations">0</strong>
+                    <small>Long-term improvements</small>
+                </article>
+
+            </section>
+
+
+            <!-- Recommendation List -->
+            <section class="recommendations-container">
+
+                <div class="recommendations-list-heading">
+
+                    <div>
+                        <h2>Suggested Actions</h2>
+                        <p>
+                            Recommendations based on analyzed customer feedback.
+                        </p>
+                    </div>
+
+                    <div class="recommendation-filters">
+
+                        <input
+                            type="search"
+                            id="recommendationSearch"
+                            placeholder="Search recommendations..."
+                        >
+
+                        <select id="priorityFilter">
+                            <option value="all">All priorities</option>
+                            <option value="high">High priority</option>
+                            <option value="medium">Medium priority</option>
+                            <option value="low">Low priority</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    id="recommendationsList"
+                    class="recommendations-list"
+                >
+
+                    <div class="recommendations-placeholder">
+                        Loading recommendations...
+                    </div>
+
+                </div>
+
+                <div
+                    id="recommendationsMessage"
+                    class="recommendations-message"
+                    hidden
+                ></div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<script src="../assets/js/business_info.js"></script>
+<script src="../assets/js/recommendations.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Feedback Management | FeedbackLens AI</title>
+
+    <link rel="stylesheet" href="../assets/css/feedback.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">F</div>
+
+            <div class="brand-text">
+                <h2>FeedbackLens</h2>
+                <span>AI ANALYTICS</span>
+            </div>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">WORKSPACE</span>
+
+            <nav class="sidebar-nav">
+
+                <a href="dashboard.html" class="nav-item">
+                    <span class="nav-icon">▦</span>
+                    <span>Overview</span>
+                </a>
+
+                <a href="feedback.html" class="nav-item active">
+                    <span class="nav-icon">▤</span>
+                    <span>Feedback</span>
+                </a>
+
+                <a href="analytics.html" class="nav-item">
+                    <span class="nav-icon">✧</span>
+                    <span>AI Analysis</span>
+                </a>
+
+                <a href="recommendations.html" class="nav-item">
+                    <span class="nav-icon">◇</span>
+                    <span>Recommendations</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-section">
+            <span class="sidebar-label">MANAGEMENT</span>
+
+            <nav class="sidebar-nav">
+
+                <a href="history.html" class="nav-item">
+                    <span class="nav-icon">◷</span>
+                    <span>Analysis History</span>
+                </a>
+
+                <a href="settings.html" class="nav-item">
+                    <span class="nav-icon">⚙</span>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-status">
+                <span class="status-dot"></span>
+                <span>AI Engine</span>
+                <strong>Connected</strong>
+            </div>
+
+            <div class="sidebar-version">
+                FeedbackLens AI · v1.0
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    Workspace <span>/</span> Feedback
+                </div>
+
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="business-info">
+
+                    <span class="business-avatar">B</span>
+
+                    <div>
+                        <strong id="businessName">
+                            FeedbackLens Demo Business
+                        </strong>
+
+                        <span>Business Account</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Page Content -->
+        <section class="page-content">
+
+            <!-- Page Heading -->
+            <div class="page-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        CUSTOMER EXPERIENCE
+                    </span>
+
+                    <h1>Feedback Management</h1>
+
+                    <p>
+                        View, search and manage your customer feedback.
+                    </p>
+
+                </div>
+
+                <button class="refresh-button" id="refreshButton">
+                    ↻ Refresh Data
+                </button>
+
+            </div>
+
+
+            <!-- Summary Cards -->
+            <section class="feedback-summary">
+
+                <div class="summary-card">
+
+                    <span>Total Feedback</span>
+
+                    <strong id="totalFeedback">—</strong>
+                    <small>Customer responses</small>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>Average Rating</span>
+
+                    <strong id="averageRating">—</strong>
+
+                    <small>Out of 5 stars</small>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <span>Languages</span>
+
+                    <strong id="languageCount">—</strong>
+
+                    <small>Detected languages</small>
+
+                </div>
+
+            </section>
+
+
+            <!-- Add New Feedback -->
+        <section class="feedback-form-panel">
+
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">NEW ENTRY</span>
+            <h2>Add New Feedback</h2>
+            <p>Enter customer feedback and save it to your database.</p>
+        </div>
+    </div>
+
+    <form id="addFeedbackForm" class="add-feedback-form">
+
+        <div class="form-group full-width">
+            <label for="feedbackContent">Feedback Content *</label>
+            <textarea
+                id="feedbackContent"
+                name="content"
+                placeholder="Enter customer feedback..."
+                rows="4"
+                required
+            ></textarea>
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="feedbackProduct">Product Name</label>
+                <input
+                    type="text"
+                    id="feedbackProduct"
+                    name="product_name"
+                    placeholder="e.g. Product A"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="feedbackRating">Rating</label>
+                <select id="feedbackRating" name="rating">
+                    <option value="">No Rating</option>
+                    <option value="1">1 - Very Poor</option>
+                    <option value="2">2 - Poor</option>
+                    <option value="3">3 - Average</option>
+                    <option value="4">4 - Good</option>
+                    <option value="5">5 - Excellent</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="feedbackLanguage">Language</label>
+                <select id="feedbackLanguage" name="language">
+                    <option value="en">English</option>
+                    <option value="fa">Persian</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="es">Spanish</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit" class="primary-button" id="submitFeedbackButton">
+            Save Feedback
+        </button>
+
+        <p id="formMessage" class="feedback-message"></p>
+
+    </form>
+
+        </section>
+
+        <!-- Bulk Feedback Import -->
+<section class="feedback-form-panel import-panel">
+
+    <div class="panel-heading">
+        <div>
+            <span class="eyebrow">BULK IMPORT</span>
+            <h2>Import Feedback from CSV</h2>
+            <p>
+                Upload a CSV file to import multiple customer feedback
+                records at once.
+            </p>
+        </div>
+    </div>
+
+    <form id="csvUploadForm" class="csv-upload-form">
+
+        <div class="upload-dropzone" id="uploadDropzone">
+
+            <div class="upload-icon">
+                <span>↑</span>
+            </div>
+
+            <h3>Choose a CSV or Xl file</h3>
+
+            <p>Drag and drop your file here or browse files</p>
+
+            <label for="csvFileInput" class="upload-button">
+                Browse Files
+            </label>
+
+            <input
+                type="file"
+                id="csvFileInput"
+                accept=".csv,text/csv,xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                hidden
+                required
+            >
+
+            <p class="file-requirements">
+                CSV and XL format only · Maximum file size: 5 MB
+            </p>
+
+            <div id="selectedFile" class="selected-file"></div>
+
+        </div>
+
+        <button
+            type="submit"
+            class="primary-button"
+            id="uploadCsvButton"
+        >
+            Import Feedback
+        </button>
+
+        <div id="csvUploadMessage" class="feedback-message"></div>
+
+    </form>
+
+</section>
+
+            <!-- Feedback Panel -->
+<section class="feedback-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>All Feedback</h2>
+            <p>Customer feedback records from your database</p>
+        </div>
+
+        <span class="record-count" id="recordCount">
+            0 records
+        </span>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search feedback or product..."
+            >
+        </div>
+
+        <select id="ratingFilter">
+            <option value="all">All Ratings</option>
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+        </select>
+
+        <select id="languageFilter">
+            <option value="all">All Languages</option>
+        </select>
+
+    </div>
+
+    <!-- Bulk Actions -->
+    <div class="bulk-actions" id="bulkActions">
+
+        <div class="selection-info">
+            <span id="selectedCount">0</span>
+            feedback selected
+        </div>
+
+        <button
+            type="button"
+            id="bulkDeleteButton"
+            class="delete-selected-button"
+            disabled
+        >
+            Delete Selected
+        </button>
+
+    </div>
+
+    <!-- API Message -->
+    <div
+        id="feedbackMessage"
+        class="feedback-message"
+        role="status"
+        aria-live="polite"
+    >
+        Loading feedback...
+    </div>
+
+    <!-- Feedback Table -->
+    <div class="table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>
+                        <input
+                            type="checkbox"
+                            id="selectAllFeedback"
+                            aria-label="Select all feedback"
+                        >
+                    </th>
+
+                    <th>ID</th>
+                    <th>Customer Feedback</th>
+                    <th>Product</th>
+                    <th>Rating</th>
+                    <th>Language</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="feedbackTableBody">
+                <!-- Feedback records will be loaded by JavaScript -->
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="empty-state" hidden>
+
+        <div class="empty-icon">▤</div>
+
+        <h3>No feedback found</h3>
+
+        <p>
+            Try changing your search or filter settings.
+        </p>
+
+    </div>
+
+</section>
+
+
+            <!-- Footer -->
+            <footer class="page-footer">
+                FeedbackLens AI · Customer Feedback Management
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+ <script src="../assets/js/business_info.js"></script>
+<script src="../assets/js/feedback.js"></script>
+
+</body>
+</html>
